@@ -1,0 +1,660 @@
+<title>Market Data Rangefinder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Set a monthly budget and the markets you trade; get the freshest real-time market-data stack that fits, solved exactly from official prices read 2026-11-28.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one instrument. Budget scale on top, the solved stack beside its controls,
+   then the coverage curve, the full catalogue, and the method. Paper and ink, one blue. */
+:root {
+  --paper: #F3F4F1;
+  --paper-2: #EBECE8;
+  --face: #FBFBF9;
+  --ink: #1B1E21;
+  --ink-2: #4A5056;
+  --ink-3: #5D6369;
+  --hair: #C7CBC4;
+  --hair-2: #DADDD7;
+  --accent: #2546C7;
+  --accent-wash: #E4E9FA;
+  --ok: #13795B;
+  --ok-wash: #DDF0E8;
+  --warn: #8A4F00;
+  --warn-wash: #F6EAD6;
+  --term: #1B1E21;
+  --term-fg: #E6E8E3;
+  --term-dim: #9AA0A6;
+  --term-hair: #33383D;
+  --on-ink: #FFFFFF;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px), 4vw);
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px), 4vw);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+::selection { background: var(--accent); color: var(--on-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; }
+.wrap { width: 100%; max-width: 1248px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hair-2); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+.mark svg { width: 26px; height: 26px; flex: none; }
+.bar nav { display: flex; gap: clamp(14px, 2.4vw, 30px); font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--ink-2); }
+.bar nav a:hover { color: var(--ink); }
+.bar nav .gh { color: var(--ink); font-weight: 500; }
+@media (max-width: 720px) { .bar nav a:not(.gh) { display: none; } }
+
+/* hero */
+.hero { padding-block: clamp(48px, 8vw, 96px) clamp(28px, 4vw, 44px); }
+.hero .wrap { display: grid; gap: 22px; }
+h1 { font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; max-width: 14em; }
+.lede { font-size: clamp(17px, 1.35vw, 19.5px); color: var(--ink-2); max-width: 40em; }
+.notice { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2); max-width: 44em; }
+.notice svg { flex: none; width: 18px; height: 18px; margin-top: 3px; fill: none; stroke: var(--warn); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.notice strong { color: var(--warn); font-weight: 600; }
+
+/* scale (the budget control) */
+.scale { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); background: var(--face); }
+.scale .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end; padding-block: 22px 18px; }
+.scale-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.readout { font: 500 clamp(40px, 6vw, 64px)/1 var(--mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.readout small { font-size: .34em; letter-spacing: 0; color: var(--ink-3); margin-left: 4px; }
+.budget-in { display: flex; align-items: center; gap: 6px; font: 400 14px/1 var(--mono); color: var(--ink-3); }
+.budget-in input { width: 84px; font: 500 15px/1 var(--mono); padding: 8px 10px; border: 1px solid var(--hair); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.track { grid-column: 1 / -1; position: relative; padding-top: 6px; }
+.track input[type=range] { width: 100%; margin: 0; height: 34px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; position: relative; z-index: 2; }
+.track input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+.track input[type=range]::-moz-range-track { height: 2px; background: var(--ink); }
+.track input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-wash); }
+.track input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--accent-wash); }
+.ticks { position: relative; height: 26px; margin-top: -8px; }
+.ticks i { position: absolute; top: 0; width: 1px; height: 6px; background: var(--hair); }
+.ticks i.major { height: 11px; background: var(--ink-3); }
+.ticks b { position: absolute; top: 13px; transform: translateX(-50%); font: 400 11px/1 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ticks i.knee { background: var(--accent); height: 14px; width: 2px; }
+
+/* finder */
+.finder { padding-block: clamp(36px, 5vw, 64px); }
+.finder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.controls { display: grid; gap: 28px; }
+.group { display: grid; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 13px/1 var(--sans); color: var(--ink-2); background: transparent; border: 1px solid var(--hair); border-radius: 999px; padding: 9px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: color .2s, background .2s, border-color .2s; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ink-3); }
+.chip:hover { border-color: var(--ink-3); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.chip[aria-pressed="true"]::before { background: var(--on-ink); border-color: var(--on-ink); }
+.chip .w { font: 400 11px/1 var(--mono); opacity: .7; }
+.switches { display: grid; border-top: 1px solid var(--ink); }
+.sw { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--hair); cursor: pointer; }
+.sw span { font-size: 15px; }
+.sw small { grid-column: 1; font-size: 13px; color: var(--ink-3); line-height: 1.4; }
+.sw input { grid-row: 1 / span 2; grid-column: 2; -webkit-appearance: none; appearance: none; width: 38px; height: 22px; border-radius: 999px; background: var(--hair); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+.sw input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--face); transition: transform .25s var(--ease); }
+.sw input:checked { background: var(--accent); }
+.sw input:checked::after { transform: translateX(16px); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset { font: 500 12.5px/1 var(--mono); letter-spacing: .02em; color: var(--ink-2); background: var(--face); border: 1px solid var(--hair); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.preset:hover { border-color: var(--ink); color: var(--ink); }
+
+.result { display: grid; gap: 22px; min-width: 0; }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.summary > div { padding: 16px 16px 16px 0; display: grid; gap: 8px; }
+.summary > div + div { padding-left: 16px; border-left: 1px solid var(--hair-2); }
+.summary .v { font: 500 clamp(24px, 2.6vw, 34px)/1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.summary .v small { font-size: .5em; color: var(--ink-3); letter-spacing: 0; }
+.meter { height: 6px; background: var(--paper-2); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .5s var(--ease); }
+.stack { width: 100%; border-collapse: collapse; }
+.stack caption { text-align: left; padding-bottom: 10px; }
+.stack th { text-align: left; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); }
+.stack td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.stack td.cost, .stack th.cost { text-align: right; padding-right: 0; font: 500 15px/1.3 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stack .vendor { font-weight: 600; letter-spacing: -0.01em; }
+.stack .plan { color: var(--ink-2); }
+.stack .note { font-size: 13.5px; color: var(--ink-3); margin-top: 4px; line-height: 1.45; }
+.stack .caps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.cap { font: 400 11.5px/1 var(--mono); color: var(--ink-2); background: var(--paper-2); padding: 4px 7px; border-radius: 4px; }
+.cap.new { color: var(--accent); background: var(--accent-wash); }
+.grade { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; white-space: nowrap; }
+.grade.tick { color: var(--ok); background: var(--ok-wash); }
+.grade.snap, .grade.depth { color: var(--warn); background: var(--warn-wash); }
+.grade.depth { color: var(--accent); background: var(--accent-wash); }
+.grade.delayed, .grade.hist { color: var(--ink-2); background: var(--paper-2); }
+.missing { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.missing li { list-style: none; font-size: 14px; color: var(--ink-2); padding: 6px 12px; border: 1px dashed var(--ink-3); border-radius: 999px; }
+.missing ul { display: contents; }
+.missing .none { color: var(--ok); font-weight: 500; font-size: 15px; }
+.accounts { font-size: 14.5px; color: var(--ink-2); }
+.accounts b { color: var(--ink); font-weight: 500; }
+.empty { padding: 22px 0; color: var(--ink-3); border-bottom: 1px solid var(--hair); }
+
+/* sections */
+.sec { padding-block: clamp(64px, 9vw, 120px); border-top: 1px solid var(--hair-2); }
+.sec.tint { background: var(--paper-2); }
+.copy { display: grid; gap: 16px; max-width: 680px; margin-bottom: 40px; }
+.copy h2 { font-size: clamp(30px, 3.6vw, 50px); line-height: 1.04; }
+.copy p { color: var(--ink-2); }
+
+/* curve */
+.curve-box { overflow-x: auto; }
+.curve { display: block; width: 100%; min-width: 620px; height: auto; }
+.curve .grid { stroke: var(--hair-2); stroke-width: 1; }
+.curve .axis { stroke: var(--ink); stroke-width: 1; }
+.curve .lbl { font: 400 11px var(--mono); fill: var(--ink-3); }
+.curve .step { fill: none; stroke: var(--accent); stroke-width: 2; }
+.curve .area { fill: var(--accent-wash); }
+.curve .cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.curve .dot { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+.curve .cur-dot { fill: var(--accent); }
+.curve .cur-lbl { font: 500 12px var(--mono); fill: var(--ink); }
+.curve .hit { fill: transparent; cursor: crosshair; }
+.knees { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 15px; }
+.knees th { text-align: left; font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--ink); }
+.knees td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--hair); color: var(--ink-2); vertical-align: top; }
+.knees td.n { font: 500 14px/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.knees tr { cursor: pointer; }
+.knees tr:hover td { background: var(--face); }
+.knees tr.at td { color: var(--ink); }
+.knees tr.at td:first-child { box-shadow: inset 2px 0 0 var(--accent); padding-left: 10px; }
+
+/* catalogue */
+.tbl-box { overflow-x: auto; }
+.matrix { border-collapse: collapse; width: 100%; min-width: 980px; font-size: 14px; }
+.matrix th, .matrix td { padding: 10px 8px; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: middle; }
+.matrix thead th { font: 500 11px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+.matrix thead th.c { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; height: 164px; padding: 8px 4px; white-space: nowrap; }
+.matrix thead tr.grp th { writing-mode: horizontal-tb; transform: none; height: auto; border-bottom: 1px solid var(--hair); text-align: center; }
+.matrix td.c { text-align: center; padding: 10px 4px; }
+.matrix td.c i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--ink); }
+.matrix td.c.o i { background: transparent; }
+.matrix td.cost { font: 500 13.5px/1.2 var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.matrix tr.in td { background: var(--accent-wash); }
+.matrix td.v { font-weight: 600; white-space: nowrap; }
+.matrix td.p { color: var(--ink-2); }
+.matrix .g-start { border-left: 1px solid var(--hair-2); }
+.other { margin-top: 56px; display: grid; gap: 14px; }
+.other ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-top: 1px solid var(--ink); }
+.other li { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--hair); display: grid; gap: 3px; }
+.other li b { font-weight: 600; }
+.other li span { font: 400 13px/1.4 var(--mono); color: var(--ink-2); }
+.other li em { font-style: normal; font-size: 14px; color: var(--ink-3); }
+
+/* method */
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.two > * { min-width: 0; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; color: var(--ink-2); }
+.notes li { padding-left: 16px; border-left: 1px solid var(--accent); }
+.notes li.risk { border-left-color: var(--warn); }
+.notes b { color: var(--ink); font-weight: 600; }
+.term { margin: 0; background: var(--term); color: var(--term-fg); border-radius: 12px; overflow: hidden; }
+.term figcaption { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 10px 18px; border-bottom: 1px solid var(--term-hair); font: 500 12px/1 var(--mono); color: var(--term-dim); letter-spacing: .04em; }
+.term pre { margin: 0; padding: 20px 18px 22px; font-size: 13px; line-height: 1.7; overflow-x: auto; }
+.term .c { color: #8E959B; }
+.term .ok { color: #7FD1B0; }
+.copy-btn { font: 500 12px/1 var(--mono); color: #C9CDC8; background: transparent; border: 1px solid #454B51; border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+.copy-btn:hover { color: var(--on-ink); border-color: #8E959B; }
+.spec { margin: 28px 0 0; border-top: 1px solid var(--ink); }
+.spec div { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.spec dt { color: var(--ink-2); font-size: 15px; }
+.spec dd { margin: 0; font: 500 14px/1.3 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.sources { margin-top: 40px; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.sources a { color: var(--accent); }
+.foot { border-top: 1px solid var(--hair-2); padding-block: 28px 36px; font-size: 14px; color: var(--ink-3); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 900px) {
+  .finder .wrap, .two { grid-template-columns: 1fr; }
+  .summary { grid-template-columns: 1fr 1fr; }
+  .summary > div:last-child { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--hair-2); }
+  .stack .note { display: none; }
+}
+@media (max-width: 520px) {
+  .scale .wrap { grid-template-columns: 1fr; }
+  .ticks b.minor { display: none; }
+  .stack th.fresh, .stack td.fresh { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .meter i, .sw input::after, .chip { transition: none; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Rangefinder home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#1B1E21" stroke-width="1.6"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7" stroke="#1B1E21" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="#2546C7"/></svg>
+      <span>rangefinder</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#finder">Finder</a>
+      <a href="#curve">Curve</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#method">Method</a>
+      <a class="gh" href="https://github.com/copyleftdev/market-data-rangefinder">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Real-time market data · 25 plans · 14 capabilities</p>
+      <h1>The freshest market data your budget buys.</h1>
+      <p class="lede">Set what you can spend each month and what you trade. The finder searches every combination of surveyed plans and returns the one that covers the most, cheapest first. Prices are exact fractions, and the solver is checked against an independent one.</p>
+      <p class="notice"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2Z"/><path d="M10 8v4M10 14.5v.01"/></svg><span><strong>Prices read <span data-asof></span>.</strong> Vendors change them. Check the source page before you subscribe. Nothing here is a recommendation to trade.</span></p>
+    </div>
+  </section>
+
+  <section class="scale" aria-label="Monthly budget">
+    <div class="wrap">
+      <div class="scale-head">
+        <span class="eyebrow">Monthly budget</span>
+        <output class="readout" id="readout" for="budget">$100<small>/mo</small></output>
+      </div>
+      <label class="budget-in" for="budget-num">$ <input id="budget-num" type="number" min="0" max="400" step="1" value="100" inputmode="numeric"></label>
+      <div class="track">
+        <input id="budget" type="range" min="0" max="400" step="1" value="100" aria-label="Monthly budget in dollars">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finder" id="finder" aria-label="Finder">
+    <div class="wrap">
+      <div class="controls">
+        <div class="group">
+          <span class="eyebrow">Start from</span>
+          <div class="presets" id="presets">
+            <button class="preset" data-p="all" type="button">Everything</button>
+            <button class="preset" data-p="stocks" type="button">Stocks + options</button>
+            <button class="preset" data-p="futures" type="button">Futures</button>
+            <button class="preset" data-p="crypto" type="button">Crypto + Kalshi</button>
+          </div>
+        </div>
+        <div id="needs" class="controls"></div>
+        <div class="group">
+          <span class="eyebrow">Conditions</span>
+          <div class="switches">
+            <label class="sw" for="sc-annual"><span>Annual billing</span><input id="sc-annual" type="checkbox" checked><small>ThetaData and Massive charge less per month when paid yearly.</small></label>
+            <label class="sw" for="sc-credit"><span>Databento $125 credit</span><input id="sc-credit" type="checkbox" checked><small>One-time historical credit. Turn off for month 7 onward.</small></label>
+            <label class="sw" for="sc-waive"><span>IBKR fees waived</span><input id="sc-waive" type="checkbox"><small>Needs about $30 a month in IBKR commissions.</small></label>
+            <label class="sw" for="sc-promo"><span>ThetaData code BF2026</span><input id="sc-promo" type="checkbox"><small>15% off, ends 2026-12-01. Unclear whether it applies to annual plans.</small></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="summary">
+          <div><span class="eyebrow">Cost</span><span class="v" id="r-cost">$0</span></div>
+          <div><span class="eyebrow">Coverage</span><span class="v" id="r-score">0<small>/0</small></span><div class="meter"><i id="r-meter"></i></div></div>
+          <div><span class="eyebrow">Left over</span><span class="v" id="r-left">$0</span></div>
+        </div>
+        <table class="stack">
+          <caption class="eyebrow">The stack</caption>
+          <thead><tr><th>Source</th><th class="fresh">Freshness</th><th class="cost">$/mo</th></tr></thead>
+          <tbody id="r-stack"></tbody>
+        </table>
+        <div class="missing" id="r-missing"></div>
+        <p class="accounts" id="r-accounts"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="curve">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Coverage curve</p>
+        <h2 id="curve-h">Coverage by budget.</h2>
+        <p>Each step is a budget where a new plan starts to fit. The curve uses your selections and conditions above. Click the chart or a row to set the budget.</p>
+      </div>
+      <div class="curve-box"><svg class="curve" id="curve-svg" viewBox="0 0 900 300" role="img" aria-label="Coverage score by monthly budget"></svg></div>
+      <table class="knees">
+        <thead><tr><th>Budget from</th><th>Coverage</th><th>What changes</th></tr></thead>
+        <tbody id="knees"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="catalogue">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Catalogue</p>
+        <h2>Every plan the solver can pick.</h2>
+        <p>Squares mark what each plan covers. Prices follow the conditions you set. Rows in blue are in your current stack.</p>
+      </div>
+      <div class="tbl-box"><table class="matrix" id="matrix"></table></div>
+      <div class="other">
+        <p class="eyebrow">Surveyed and left out</p>
+        <ul id="other"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="method">
+    <div class="wrap two">
+      <div class="copy" style="margin-bottom:0">
+        <p class="eyebrow">Method</p>
+        <h2>Exact prices. Two solvers that have to agree.</h2>
+        <p>Each price is an exact fraction from bento-calc, an exact calculator. $50 a year is 25/6 a month, not 4.17. Prices are stored as whole units of 1/300 dollar, so the page only adds integers.</p>
+        <p>The page searches every combination with branch and bound. It maximizes covered weight, then minimizes cost. Before publishing, it was run against bento-calc's mixed-integer solver on 696 cases: 16 condition sets × 41 budgets, plus 40 random need sets. Both returned the same score and cost every time.</p>
+        <dl class="spec">
+          <div><dt>Cases checked</dt><dd>696</dd></div>
+          <div><dt>Mismatches</dt><dd>0</dd></div>
+          <div><dt>Full curve, 401 budgets</dt><dd>≈ 30 ms</dd></div>
+          <div><dt>Price unit</dt><dd>$1/300</dd></div>
+        </dl>
+      </div>
+      <div style="display:grid;gap:28px">
+        <figure class="term">
+          <figcaption><span>reproduce</span><button class="copy-btn" type="button" id="copy">Copy</button></figcaption>
+          <pre id="cmd"><span class="c"># exact prices from plans.json via bento-calc</span>
+python3 tools/build_data.py
+<span class="c"># page solver vs bento-calc MILP</span>
+python3 tools/check.py
+<span class="ok">696 cases, 0 mismatches</span>
+<span class="c"># inline data + solver into docs/index.html</span>
+python3 tools/build_site.py</pre>
+        </figure>
+        <ul class="notes">
+          <li class="risk"><b>CME non-display fee.</b> CME's June 2026 fee list has $457 a month for automated (non-display) use. No retail broker page says it applies to one person's API algo. Ask your broker before running futures automatically.</li>
+          <li><b>Snapshots are not ticks.</b> IBKR streams stocks and futures as 250ms snapshots and options at 100ms. Its order-book depth is unsampled.</li>
+          <li><b>Weights are a judgement.</b> Consolidated stock quotes count 10, every-tick streams 4 to 6, FX and Kalshi 2. Turn needs off to set your own.</li>
+          <li><b>Derived figures.</b> Massive's annual prices are 20% off monthly, computed from the page's stated discount. Tradier's cost is its $50 inactivity fee, worst case.</li>
+          <li><b>Not verified.</b> Schwab and Tastytrade data costs (behind a login), and the SIP source of Finnhub's plans.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="sources" id="sources"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>Market Data Rangefinder · prices as of <span data-asof></span> · MIT</span><span>Not affiliated with any vendor listed. Not financial advice.</span></div>
+</footer>
+
+<script>// Exact stack solver shared by the page and tools/check.mjs.
+// Prices are integers (units of 1/data.unit dollars). Maximize covered weight,
+// then minimize cost, then use fewer plans. Branch and bound over all plans.
+(function (root) {
+  "use strict";
+
+  function priceOf(p, sc) {
+    if (p.credit && !sc.credit) return null;          // plan unavailable
+    if (sc.waive && p.waivable) return 0;
+    const key = (sc.annual ? "annual" : "monthly") + (sc.promo ? "_promo" : "");
+    return p.price[key];
+  }
+
+  function solve(data, sc, budgetUnits, weights) {
+    const caps = Object.keys(data.capabilities);
+    const bit = {};
+    caps.forEach((c, i) => { bit[c] = i; });
+    const w = caps.map((c) => (weights[c] || 0));
+    // candidate plans: available and covering at least one weighted cap
+    let cands = [];
+    for (const p of data.plans) {
+      const cost = priceOf(p, sc);
+      if (cost === null) continue;
+      const mask = p.caps.reduce((m, c) => (w[bit[c]] > 0 ? m | (1 << bit[c]) : m), 0);
+      cands.push({ p, cost, mask, req: p.requires || null });
+    }
+    // keep prerequisites even if they cover nothing weighted; drop other useless plans
+    const needed = new Set();
+    const byId = Object.fromEntries(cands.map((c) => [c.p.id, c]));
+    for (const c of cands) if (c.mask) { let r = c.req; while (r) { needed.add(r); r = byId[r] ? byId[r].req : null; } }
+    cands = cands.filter((c) => c.mask || needed.has(c.p.id));
+    cands = cands.filter((c) => !c.req || byId[c.req]);
+    // prerequisites first, then by weight covered (descending) for good early incumbents
+    const depth = (c) => (c.req ? 1 + depth(byId[c.req]) : 0);
+    const maskW = (m) => { let s = 0; for (let i = 0; i < w.length; i++) if (m & (1 << i)) s += w[i]; return s; };
+    cands.sort((a, b) => depth(a) - depth(b) || maskW(b.mask) - maskW(a.mask) || a.cost - b.cost);
+    const n = cands.length;
+    const suffix = new Array(n + 1).fill(0);           // union of masks from i onward
+    for (let i = n - 1; i >= 0; i--) suffix[i] = suffix[i + 1] | cands[i].mask;
+
+    let best = { score: -1, cost: Infinity, count: Infinity, pick: [] };
+    const pick = [];
+    const chosen = new Set();
+    function better(s, c, k) {
+      return s > best.score || (s === best.score && (c < best.cost || (c === best.cost && k < best.count)));
+    }
+    function dfs(i, mask, cost) {
+      const s = maskW(mask);
+      if (better(s, cost, pick.length)) best = { score: s, cost, count: pick.length, pick: pick.slice() };
+      if (i === n) return;
+      const bound = maskW(mask | suffix[i]);
+      if (bound < best.score || (bound === best.score && cost >= best.cost)) return;
+      const c = cands[i];
+      if (cost + c.cost <= budgetUnits && (!c.req || chosen.has(c.req)) && (c.mask & ~mask || needed.has(c.p.id))) {
+        pick.push(c); chosen.add(c.p.id);
+        dfs(i + 1, mask | c.mask, cost + c.cost);
+        pick.pop(); chosen.delete(c.p.id);
+      }
+      dfs(i + 1, mask, cost);
+    }
+    dfs(0, 0, 0);
+    // drop prerequisites left without a dependent that is chosen and useful
+    const ids = new Set(best.pick.map((c) => c.p.id));
+    const covered = caps.filter((c) => best.pick.some((x) => x.mask & (1 << bit[c])));
+    return {
+      score: best.score, cost: best.cost, plans: best.pick.map((c) => ({ plan: c.p, cost: c.cost })),
+      covered, missing: caps.filter((c) => w[bit[c]] > 0 && !covered.includes(c)),
+      max: w.reduce((a, b) => a + b, 0), ids,
+    };
+  }
+
+  root.FeedSolver = { solve, priceOf };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>
+const DATA = {"as_of":"2026-11-28","unit":300,"capabilities":{"eq_rt":{"w":10,"group":"Stocks","label":"Live consolidated quotes","desc":"US equities real-time L1 from all exchanges (SIP / NBBO)"},"eq_tick":{"w":6,"group":"Stocks","label":"Every tick","desc":"Unthrottled trade and quote stream, not 250ms snapshots"},"eq_l2":{"w":4,"group":"Stocks","label":"Order book","desc":"Depth of book, e.g. Nasdaq TotalView"},"eq_hist":{"w":8,"group":"Stocks","label":"Tick history","desc":"5+ years of intraday trades/quotes for backtests"},"opt_rt":{"w":8,"group":"Options","label":"Live OPRA quotes","desc":"US options real-time L1"},"opt_tick":{"w":4,"group":"Options","label":"Every NBBO","desc":"Every OPRA NBBO update, unthrottled"},"opt_hist":{"w":4,"group":"Options","label":"History","desc":"Intraday options history for backtests"},"fut_rt":{"w":8,"group":"Futures","label":"Live CME quotes","desc":"CME, CBOT, NYMEX, COMEX real-time L1"},"fut_tick":{"w":4,"group":"Futures","label":"Every tick","desc":"Unthrottled futures trades and quotes"},"fut_l2":{"w":4,"group":"Futures","label":"Order book","desc":"CME-group depth of book"},"fut_hist":{"w":4,"group":"Futures","label":"History","desc":"Intraday futures history for backtests"},"crypto_l2":{"w":5,"group":"Other","label":"Crypto book","desc":"Crypto real-time trades and L2 book"},"fx_rt":{"w":2,"group":"Other","label":"Spot FX","desc":"Spot forex real-time"},"kalshi":{"w":2,"group":"Other","label":"Kalshi book","desc":"Kalshi event-contract order book"}},"plans":[{"id":"tradier","grade":"tick","vendor":"Tradier","name":"Brokerage API","caps":["eq_rt","eq_tick","opt_rt"],"fresh":"tick events, L1","note":"Data is free to account holders. Cost shown is the $50/yr inactivity fee, worst case. One session at a time.","account":"Tradier","price":{"monthly":1250,"annual":1250,"monthly_promo":1250,"annual_promo":1250},"exact":{"monthly":"25/6","annual":"25/6","monthly_promo":"25/6","annual_promo":"25/6"}},{"id":"alpaca_atp","grade":"tick","vendor":"Alpaca","name":"Algo Trader Plus","caps":["eq_rt","eq_tick","opt_rt","eq_hist"],"fresh":"SIP + OPRA stream","note":"All US exchanges, unlimited stock symbols, 1,000 option quotes, history since 2016.","account":"Alpaca","price":{"monthly":29700,"annual":29700,"monthly_promo":29700,"annual_promo":29700},"exact":{"monthly":"99","annual":"99","monthly_promo":"99","annual_promo":"99"}},{"id":"ibkr_base","grade":"snap","vendor":"IBKR","name":"Snapshot & Futures Value Bundle","caps":["fut_rt"],"fresh":"250ms snapshots","note":"CME-group top of book. Waived at $30/mo commissions. $500 equity.","waivable":true,"account":"IBKR","price":{"monthly":3000,"annual":3000,"monthly_promo":3000,"annual_promo":3000},"exact":{"monthly":"10","annual":"10","monthly_promo":"10","annual_promo":"10"}},{"id":"ibkr_stream","grade":"snap","vendor":"IBKR","name":"Equity & Options Streaming Add-On","caps":["eq_rt","opt_rt"],"fresh":"250ms / 100ms","note":"Needs the Snapshot bundle.","requires":"ibkr_base","account":"IBKR","price":{"monthly":1350,"annual":1350,"monthly_promo":1350,"annual_promo":1350},"exact":{"monthly":"9/2","annual":"9/2","monthly_promo":"9/2","annual_promo":"9/2"}},{"id":"ibkr_futplus","grade":"depth","vendor":"IBKR","name":"US Futures Value Bundle PLUS","caps":["fut_l2"],"fresh":"unsampled depth","note":"Depth on all 4 CME exchanges, 3 depth requests. Needs the Snapshot bundle.","requires":"ibkr_base","account":"IBKR","price":{"monthly":1500,"annual":1500,"monthly_promo":1500,"annual_promo":1500},"exact":{"monthly":"5","annual":"5","monthly_promo":"5","annual_promo":"5"}},{"id":"ibkr_totalview","grade":"depth","vendor":"IBKR","name":"NASDAQ TotalView","caps":["eq_l2"],"fresh":"unsampled depth","note":"Needs the streaming add-on.","requires":"ibkr_stream","account":"IBKR","price":{"monthly":4950,"annual":4950,"monthly_promo":4950,"annual_promo":4950},"exact":{"monthly":"33/2","annual":"33/2","monthly_promo":"33/2","annual_promo":"33/2"}},{"id":"ibkr_cme_l1","grade":"snap","vendor":"IBKR","name":"CME-group L1, 4 exchanges","caps":["fut_rt"],"fresh":"250ms snapshots","note":"$1.55 per exchange. Waived above $20/mo commissions.","waivable":true,"account":"IBKR","price":{"monthly":1860,"annual":1860,"monthly_promo":1860,"annual_promo":1860},"exact":{"monthly":"31/5","annual":"31/5","monthly_promo":"31/5","annual_promo":"31/5"}},{"id":"ibkr_fx","grade":"tick","vendor":"IBKR","name":"Forex","caps":["fx_rt"],"fresh":"5ms","note":"Free with an account.","account":"IBKR","price":{"monthly":0,"annual":0,"monthly_promo":0,"annual_promo":0},"exact":{"monthly":"0","annual":"0","monthly_promo":"0","annual_promo":"0"}},{"id":"theta_opt_value","grade":"snap","vendor":"ThetaData","name":"Options Value","caps":["opt_hist"],"fresh":"1-min REST","note":"Snapshots, history from 2020.","promo":true,"price":{"monthly":12000,"annual":9600,"monthly_promo":10200,"annual_promo":8160},"exact":{"monthly":"40","annual":"32","monthly_promo":"34","annual_promo":"136/5"}},{"id":"theta_opt_std","grade":"tick","vendor":"ThetaData","name":"Options Standard","caps":["opt_rt","opt_tick","opt_hist"],"fresh":"every OPRA NBBO","note":"Streams every NBBO, history from 2016.","promo":true,"price":{"monthly":24000,"annual":19200,"monthly_promo":20400,"annual_promo":16320},"exact":{"monthly":"80","annual":"64","monthly_promo":"68","annual_promo":"272/5"}},{"id":"theta_stk_std","grade":"hist","vendor":"ThetaData","name":"Stocks Standard","caps":["eq_hist"],"fresh":"Nasdaq Basic","note":"Live feed is Nasdaq Basic, not SIP. Tape history from 2016/2020.","promo":true,"price":{"monthly":24000,"annual":19200,"monthly_promo":20400,"annual_promo":16320},"exact":{"monthly":"80","annual":"64","monthly_promo":"68","annual_promo":"272/5"}},{"id":"finnhub_basic","grade":"hist","vendor":"Finnhub","name":"US Market Data Basic","caps":["eq_hist"],"fresh":"trades stream","note":"Billed quarterly. Tick history 5y. SIP claim unverified per tier.","price":{"monthly":14997,"annual":14997,"monthly_promo":14997,"annual_promo":14997},"exact":{"monthly":"4999/100","annual":"4999/100","monthly_promo":"4999/100","annual_promo":"4999/100"}},{"id":"massive_fx","grade":"tick","vendor":"Massive","name":"Currencies Starter","caps":["fx_rt","crypto_l2"],"fresh":"real-time","note":"Forex and crypto. Annual is 20% off.","price":{"monthly":14700,"annual":11760,"monthly_promo":14700,"annual_promo":11760},"exact":{"monthly":"49","annual":"196/5","monthly_promo":"49","annual_promo":"196/5"}},{"id":"massive_stk_dev","grade":"delayed","vendor":"Massive","name":"Stocks Developer","caps":["eq_hist"],"fresh":"15-min delayed","note":"Trades history 10y.","price":{"monthly":23700,"annual":18960,"monthly_promo":23700,"annual_promo":18960},"exact":{"monthly":"79","annual":"316/5","monthly_promo":"79","annual_promo":"316/5"}},{"id":"massive_fut_dev","grade":"delayed","vendor":"Massive","name":"Futures Developer","caps":["fut_hist"],"fresh":"10-min delayed","note":"Trades history 5y.","price":{"monthly":23700,"annual":18960,"monthly_promo":23700,"annual_promo":18960},"exact":{"monthly":"79","annual":"316/5","monthly_promo":"79","annual_promo":"316/5"}},{"id":"massive_stk_adv","grade":"tick","vendor":"Massive","name":"Stocks Advanced","caps":["eq_rt","eq_tick","eq_hist"],"fresh":"real-time SIP","note":"Trades and quotes, 20y history. Non-pro only.","price":{"monthly":59700,"annual":47760,"monthly_promo":59700,"annual_promo":47760},"exact":{"monthly":"199","annual":"796/5","monthly_promo":"199","annual_promo":"796/5"}},{"id":"massive_opt_adv","grade":"tick","vendor":"Massive","name":"Options Advanced","caps":["opt_rt","opt_tick","opt_hist"],"fresh":"real-time OPRA","note":"Trades, quotes, greeks. Non-pro only.","price":{"monthly":59700,"annual":47760,"monthly_promo":59700,"annual_promo":47760},"exact":{"monthly":"199","annual":"796/5","monthly_promo":"199","annual_promo":"796/5"}},{"id":"massive_fut_adv","grade":"tick","vendor":"Massive","name":"Futures Advanced","caps":["fut_rt","fut_tick","fut_hist"],"fresh":"real-time L1","note":"Trades and top of book, 7y history. Non-pro only.","price":{"monthly":59700,"annual":47760,"monthly_promo":59700,"annual_promo":47760},"exact":{"monthly":"199","annual":"796/5","monthly_promo":"199","annual_promo":"796/5"}},{"id":"databento_credit","grade":"hist","vendor":"Databento","name":"Historical, $125 free credit","caps":["eq_hist","opt_hist","fut_hist"],"fresh":"historical","note":"One-time credit that expires after 6 months, then pay per GB.","credit":true,"price":{"monthly":0,"annual":0,"monthly_promo":0,"annual_promo":0},"exact":{"monthly":"0","annual":"0","monthly_promo":"0","annual_promo":"0"}},{"id":"databento_cme","grade":"tick","vendor":"Databento","name":"Standard, CME Globex","caps":["fut_rt","fut_tick","fut_l2","fut_hist"],"fresh":"MBO, every order","note":"Live L1, MBP-10 and MBO. Personal use, 2 devices.","price":{"monthly":59700,"annual":59700,"monthly_promo":59700,"annual_promo":59700},"exact":{"monthly":"199","annual":"199","monthly_promo":"199","annual_promo":"199"}},{"id":"databento_opra","grade":"tick","vendor":"Databento","name":"Standard, OPRA","caps":["opt_rt","opt_tick","opt_hist"],"fresh":"every OPRA NBBO","note":"Live L1. Docs list a $1.25/device OPRA fee the pricing page omits.","price":{"monthly":59700,"annual":59700,"monthly_promo":59700,"annual_promo":59700},"exact":{"monthly":"199","annual":"199","monthly_promo":"199","annual_promo":"199"}},{"id":"databento_eq","grade":"tick","vendor":"Databento","name":"Standard, US Equities Mini","caps":["eq_rt","eq_tick","eq_hist"],"fresh":"L1 stream","note":"Live L1 only. TotalView needs the commercial plans.","price":{"monthly":59700,"annual":59700,"monthly_promo":59700,"annual_promo":59700},"exact":{"monthly":"199","annual":"199","monthly_promo":"199","annual_promo":"199"}},{"id":"amp_rithmic","grade":"tick","vendor":"AMP","name":"Rithmic R|API+ and CME L2","caps":["fut_rt","fut_tick","fut_l2"],"fresh":"every tick, \u00b5s stamps","note":"$100 API + $25 user ID + $45 CME L2 bundle. Commissions extra.","price":{"monthly":51000,"annual":51000,"monthly_promo":51000,"annual_promo":51000},"exact":{"monthly":"170","annual":"170","monthly_promo":"170","annual_promo":"170"}},{"id":"crypto_free","grade":"tick","vendor":"Coinbase + Kraken","name":"Public WebSockets","caps":["crypto_l2"],"fresh":"streaming L2/L3","note":"No key for Coinbase level2_batch (50ms) or Kraken book.","price":{"monthly":0,"annual":0,"monthly_promo":0,"annual_promo":0},"exact":{"monthly":"0","annual":"0","monthly_promo":"0","annual_promo":"0"}},{"id":"kalshi_ws","grade":"tick","vendor":"Kalshi","name":"WebSocket","caps":["kalshi"],"fresh":"snapshot + deltas","note":"Needs an authenticated connection. No data fee published.","price":{"monthly":0,"annual":0,"monthly_promo":0,"annual_promo":0},"exact":{"monthly":"0","annual":"0","monthly_promo":"0","annual_promo":"0"}}],"catalogue_only":[{"vendor":"Tiingo","name":"Power","price":"$30 ($25 annual)","verdict":"IEX only, one venue"},{"vendor":"EODHD","name":"All-World Extended","price":"$29.99 ($24.99)","verdict":"Cboe EDGX only, 50 symbols"},{"vendor":"Twelve Data","name":"Pro","price":"$99 ($82)","verdict":"default feed covers ~5% of volume"},{"vendor":"FMP","name":"Starter to Ultimate","price":"$29 to $139","verdict":"feed not named, REST"},{"vendor":"Alpha Vantage","name":"Premium","price":"$49.99 to $149.99","verdict":"REST only, real-time entitlement priced separately"},{"vendor":"Intrinio","name":"Individual","price":"$150","verdict":"proprietary feed, source not stated"},{"vendor":"Alpaca","name":"Basic","price":"$0","verdict":"IEX only, 30 symbols"},{"vendor":"Schwab","name":"Trader API","price":"$0 (unverified)","verdict":"docs behind a login"},{"vendor":"Tastytrade","name":"DXLink","price":"$0 non-pro (unverified)","verdict":"fee page 404"},{"vendor":"NinjaTrader","name":"CME L1 / L2","price":"$12 / $48","verdict":"API cost not checked"}]};
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const U = DATA.unit, MAXB = 400;
+  const CAPS = DATA.capabilities, CAP_IDS = Object.keys(CAPS);
+  const GROUPS = [...new Set(CAP_IDS.map((c) => CAPS[c].group))];
+  const fmt = (units) => { const d = units / U; return "$" + (Number.isInteger(d) ? d.toString() : d.toFixed(2)); };
+  const GRADE = { tick: "every tick", snap: "snapshots", depth: "depth", delayed: "delayed", hist: "history" };
+  const state = { budget: 100, on: Object.fromEntries(CAP_IDS.map((c) => [c, true])), sc: { annual: true, credit: true, waive: false, promo: false } };
+
+  document.querySelectorAll("[data-asof]").forEach((e) => { e.textContent = DATA.as_of; });
+
+  // needs chips
+  const needs = $("#needs");
+  for (const g of GROUPS) {
+    const box = document.createElement("div"); box.className = "group";
+    box.innerHTML = `<span class="eyebrow">${g}</span><div class="chips"></div>`;
+    const row = box.querySelector(".chips");
+    for (const c of CAP_IDS.filter((c) => CAPS[c].group === g)) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.cap = c; b.title = CAPS[c].desc;
+      b.innerHTML = `${CAPS[c].label}<span class="w">${CAPS[c].w}</span>`;
+      b.addEventListener("click", () => { state.on[c] = !state.on[c]; render(); });
+      row.appendChild(b);
+    }
+    needs.appendChild(box);
+  }
+  const PRESETS = {
+    all: () => CAP_IDS,
+    stocks: () => CAP_IDS.filter((c) => /^(eq|opt)_/.test(c)),
+    futures: () => CAP_IDS.filter((c) => /^fut_/.test(c)),
+    crypto: () => ["crypto_l2", "kalshi", "fx_rt"],
+  };
+  document.querySelectorAll(".preset").forEach((b) => b.addEventListener("click", () => {
+    const set = new Set(PRESETS[b.dataset.p]());
+    CAP_IDS.forEach((c) => { state.on[c] = set.has(c); });
+    render();
+  }));
+  for (const k of ["annual", "credit", "waive", "promo"]) {
+    const el = $("#sc-" + k);
+    el.addEventListener("change", () => { state.sc[k] = el.checked; render(); });
+  }
+  const slider = $("#budget"), num = $("#budget-num");
+  const setBudget = (v) => { state.budget = Math.max(0, Math.min(MAXB, Math.round(Number(v) || 0))); render(); };
+  slider.addEventListener("input", () => setBudget(slider.value));
+  num.addEventListener("input", () => setBudget(num.value));
+
+  const weights = () => Object.fromEntries(CAP_IDS.map((c) => [c, state.on[c] ? CAPS[c].w : 0]));
+  const solveAt = (b) => FeedSolver.solve(DATA, state.sc, b * U, weights());
+
+  function frontier() {
+    const pts = [];
+    let prev = null;
+    for (let b = 0; b <= MAXB; b++) {
+      const r = solveAt(b);
+      if (!prev || r.score !== prev.score) pts.push({ b, r, prev });
+      prev = r;
+    }
+    return pts;
+  }
+
+  function render() {
+    slider.value = state.budget; num.value = state.budget;
+    $("#readout").innerHTML = `$${state.budget}<small>/mo</small>`;
+    document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", state.on[b.dataset.cap] ? "true" : "false"));
+    const W = weights();
+    const r = solveAt(state.budget);
+    const pts = frontier();
+
+    // summary
+    $("#r-cost").textContent = fmt(r.cost);
+    $("#r-score").innerHTML = `${r.score}<small>/${r.max}</small>`;
+    $("#r-meter").style.width = r.max ? (100 * r.score / r.max) + "%" : "0";
+    $("#r-left").textContent = fmt(state.budget * U - r.cost);
+
+    // stack
+    const seen = new Set();
+    const rows = r.plans.slice().sort((a, b) => b.cost - a.cost).map(({ plan, cost }) => {
+      const caps = plan.caps.filter((c) => W[c] > 0).map((c) => {
+        const fresh = !seen.has(c); seen.add(c);
+        return `<span class="cap${fresh ? " new" : ""}">${CAPS[c].group} · ${CAPS[c].label}</span>`;
+      }).join("");
+      return `<tr><td><div><span class="vendor">${plan.vendor}</span> <span class="plan">${plan.name}</span></div><div class="note">${plan.note}</div><div class="caps">${caps || '<span class="cap">needed by an add-on</span>'}</div></td><td class="fresh"><span class="grade ${plan.grade}">${GRADE[plan.grade]}</span></td><td class="cost">${fmt(cost)}</td></tr>`;
+    });
+    $("#r-stack").innerHTML = rows.join("") || `<tr><td colspan="3" class="empty">Nothing selected. Pick at least one need on the left.</td></tr>`;
+    const miss = r.missing.map((c) => `<li>${CAPS[c].group} · ${CAPS[c].label}</li>`).join("");
+    const next = pts.find((p) => p.b > state.budget);
+    $("#r-missing").innerHTML = r.max === 0 ? "" : miss
+      ? `<span class="eyebrow">Not covered</span><ul>${miss}</ul>${next ? `<span class="accounts">Next step at <b>$${next.b}</b>.</span>` : ""}`
+      : `<span class="none">Everything you selected is covered.</span>`;
+    const accts = [...new Set(r.plans.map((x) => x.plan.account).filter(Boolean))];
+    $("#r-accounts").innerHTML = accts.length ? `Brokerage accounts needed: <b>${accts.join(", ")}</b>. Data from a broker usually requires a funded account.` : "";
+
+    const knee = pts.find((p) => p.r.max && p.r.score >= 0.85 * p.r.max);
+    $("#curve-h").textContent = r.max === 0 ? "Coverage by budget." : knee && knee.b > 0
+      ? `${Math.round(100 * knee.r.score / knee.r.max)}% of the coverage fits in $${knee.b} a month.`
+      : knee ? "Free feeds cover most of what you picked." : "Coverage by budget.";
+    drawTicks(pts); drawCurve(pts, r); drawKnees(pts); drawMatrix(r);
+  }
+
+  function drawTicks(pts) {
+    let h = "";
+    for (let b = 0; b <= MAXB; b += 10) {
+      const x = (100 * b / MAXB);
+      const major = b % 50 === 0;
+      h += `<i class="${major ? "major" : ""}" style="left:${x}%"></i>`;
+      if (major) h += `<b class="${b % 100 ? "minor" : ""}" style="left:${x}%">$${b}</b>`;
+    }
+    for (const p of pts) if (p.b > 0) h += `<i class="knee" style="left:${100 * p.b / MAXB}%"></i>`;
+    $("#ticks").innerHTML = h;
+  }
+
+  function drawCurve(pts, cur) {
+    const svg = $("#curve-svg");
+    const L = 48, R = 880, T = 20, B = 260;
+    const max = cur.max || 1;
+    const x = (b) => L + (R - L) * b / MAXB, y = (s) => B - (B - T) * s / max;
+    let g = "";
+    const yTicks = 4;
+    for (let i = 0; i <= yTicks; i++) {
+      const s = Math.round(max * i / yTicks);
+      g += `<line class="grid" x1="${L}" x2="${R}" y1="${y(s)}" y2="${y(s)}"/><text class="lbl" x="${L - 8}" y="${y(s) + 4}" text-anchor="end">${s}</text>`;
+    }
+    for (let b = 0; b <= MAXB; b += 50) g += `<text class="lbl" x="${x(b)}" y="${B + 20}" text-anchor="middle">$${b}</text>`;
+    let d = `M${x(0)},${y(pts[0].r.score)}`;
+    for (let i = 1; i < pts.length; i++) d += ` H${x(pts[i].b)} V${y(pts[i].r.score)}`;
+    d += ` H${x(MAXB)}`;
+    const area = d + ` V${B} H${x(0)} Z`;
+    g += `<path class="area" d="${area}"/><path class="step" d="${d}"/>`;
+    g += `<line class="axis" x1="${L}" x2="${R}" y1="${B}" y2="${B}"/>`;
+    for (const p of pts) g += `<circle class="dot" cx="${x(p.b)}" cy="${y(p.r.score)}" r="4"/>`;
+    const cx = x(state.budget), cy = y(cur.score);
+    const anchor = state.budget > MAXB * .8 ? "end" : "start", off = anchor === "end" ? -10 : 10;
+    g += `<line class="cursor" x1="${cx}" x2="${cx}" y1="${T}" y2="${B}"/><circle class="cur-dot" cx="${cx}" cy="${cy}" r="5"/>`;
+    g += `<text class="cur-lbl" x="${cx + off}" y="${Math.max(T + 12, cy - 10)}" text-anchor="${anchor}">$${state.budget} → ${cur.score}/${cur.max}</text>`;
+    g += `<rect class="hit" x="${L}" y="${T}" width="${R - L}" height="${B - T}"/>`;
+    svg.innerHTML = g;
+    svg.querySelector(".hit").addEventListener("click", (e) => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+      const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+      setBudget((loc.x - L) / (R - L) * MAXB);
+    });
+  }
+
+  function drawKnees(pts) {
+    const at = [...pts].reverse().find((p) => p.b <= state.budget);
+    $("#knees").innerHTML = pts.map((p) => {
+      const was = new Set(p.prev ? p.prev.plans.map((x) => x.plan.id) : []);
+      const now = new Set(p.r.plans.map((x) => x.plan.id));
+      const add = p.r.plans.filter((x) => !was.has(x.plan.id) && x.cost > 0).map((x) => `+ ${x.plan.vendor} ${x.plan.name}`);
+      const drop = p.prev ? p.prev.plans.filter((x) => !now.has(x.plan.id) && x.cost > 0).map((x) => `− ${x.plan.vendor} ${x.plan.name}`) : [];
+      const what = p.b === 0 ? "Free feeds only" : [...add, ...drop].join("<br>") || "Same plans, cheaper mix";
+      return `<tr data-b="${p.b}" class="${p === at ? "at" : ""}"><td class="n">$${p.b}</td><td class="n">${p.r.score}/${p.r.max} · ${fmt(p.r.cost)}</td><td>${what}</td></tr>`;
+    }).join("");
+    document.querySelectorAll("#knees tr").forEach((tr) => tr.addEventListener("click", () => setBudget(tr.dataset.b)));
+  }
+
+  function drawMatrix(r) {
+    const inStack = new Set(r.plans.map((x) => x.plan.id));
+    let h = `<thead><tr class="grp"><th colspan="2"></th>`;
+    for (const g of GROUPS) h += `<th class="g-start" colspan="${CAP_IDS.filter((c) => CAPS[c].group === g).length}">${g}</th>`;
+    h += `<th></th><th></th></tr><tr><th>Vendor</th><th>Plan</th>`;
+    let lastG = null;
+    for (const c of CAP_IDS) { h += `<th class="c${CAPS[c].group !== lastG ? " g-start" : ""}" title="${CAPS[c].desc}">${CAPS[c].label}</th>`; lastG = CAPS[c].group; }
+    h += `<th>Freshness</th><th style="text-align:right">$/mo</th></tr></thead><tbody>`;
+    const rows = DATA.plans.map((p) => ({ p, cost: FeedSolver.priceOf(p, state.sc) })).filter((x) => x.cost !== null).sort((a, b) => a.cost - b.cost);
+    for (const { p, cost } of rows) {
+      h += `<tr class="${inStack.has(p.id) ? "in" : ""}"><td class="v">${p.vendor}</td><td class="p">${p.name}</td>`;
+      lastG = null;
+      for (const c of CAP_IDS) { h += `<td class="c${p.caps.includes(c) ? "" : " o"}${CAPS[c].group !== lastG ? " g-start" : ""}"><i></i></td>`; lastG = CAPS[c].group; }
+      h += `<td><span class="grade ${p.grade}">${GRADE[p.grade]}</span></td><td class="cost">${fmt(cost)}</td></tr>`;
+    }
+    $("#matrix").innerHTML = h + "</tbody>";
+  }
+
+  $("#other").innerHTML = DATA.catalogue_only.map((o) => `<li><b>${o.vendor} ${o.name}</b><span>${o.price}</span><em>${o.verdict}</em></li>`).join("");
+  const SRC = [["Databento", "https://databento.com/pricing"], ["Massive", "https://massive.com/pricing"], ["Alpaca", "https://docs.alpaca.markets/docs/about-market-data-api"], ["ThetaData", "https://www.thetadata.net/pricing"], ["Interactive Brokers", "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php"], ["Tradier", "https://docs.tradier.com/brokerage-api/overview/faq"], ["CME fee list, June 2026", "https://www.cmegroup.com/market-data/files/june-2026-market-data-fee-list.pdf"], ["AMP", "https://www.ampfutures.com/trading-info/exchange-data-fees"], ["Finnhub", "https://finnhub.io/pricing"], ["Coinbase", "https://docs.cdp.coinbase.com/exchange/websocket-feed/channels"], ["Kraken", "https://docs.kraken.com/api/docs/websocket-v2/book"], ["Kalshi", "https://docs.kalshi.com/websockets/websocket-connection"]];
+  $("#sources").innerHTML = `<span class="eyebrow">Sources, read ${DATA.as_of}</span><span>${SRC.map(([n, u]) => `<a href="${u}">${n}</a>`).join(" · ")}</span>`;
+
+  $("#copy").addEventListener("click", (e) => {
+    const t = "python3 tools/build_data.py\npython3 tools/check.py\npython3 tools/build_site.py";
+    const btn = e.currentTarget;
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => { btn.textContent = "Copy"; }, 1400); };
+    navigator.clipboard ? navigator.clipboard.writeText(t).then(done, () => { getSelection().selectAllChildren($("#cmd")); }) : getSelection().selectAllChildren($("#cmd"));
+  });
+
+  render();
+})();
+</script>

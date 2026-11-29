@@ -1,0 +1,1 @@
+{"expr":{"kind":"div","left":{"kind":"mul","left":{"kind":"integer","value":"40"},"right":{"kind":"integer","value":"85"}},"right":{"kind":"integer","value":"100"}}}
