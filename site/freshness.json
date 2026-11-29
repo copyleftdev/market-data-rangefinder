@@ -1,5 +1,5 @@
 {
- "crawled_at": "2026-11-29T07:39:58.573Z",
+ "crawled_at": "2026-11-29T13:22:32.534Z",
  "walker": "keyword",
  "jev": {
   "calls": 0,
@@ -255,56 +255,64 @@
    "checked": "2026-11-29"
   },
   "databento_credit": {
-   "status": "ok",
+   "status": "changed",
    "sources": [
     {
      "id": "databento",
      "url": "https://databento.com/pricing",
      "http": 200,
-     "ok": true,
-     "missing": []
+     "ok": false,
+     "missing": [
+      "get … $125 in free credits"
+     ]
     }
    ],
    "last_verified": "2026-11-29",
    "checked": "2026-11-29"
   },
   "databento_cme": {
-   "status": "ok",
+   "status": "changed",
    "sources": [
     {
      "id": "databento",
      "url": "https://databento.com/pricing",
      "http": 200,
-     "ok": true,
-     "missing": []
+     "ok": false,
+     "missing": [
+      "small teams. … $199 per month"
+     ]
     }
    ],
    "last_verified": "2026-11-29",
    "checked": "2026-11-29"
   },
   "databento_opra": {
-   "status": "ok",
+   "status": "changed",
    "sources": [
     {
      "id": "databento",
      "url": "https://databento.com/pricing",
      "http": 200,
-     "ok": true,
-     "missing": []
+     "ok": false,
+     "missing": [
+      "small teams. … $199 per month"
+     ]
     }
    ],
    "last_verified": "2026-11-29",
    "checked": "2026-11-29"
   },
   "databento_eq": {
-   "status": "ok",
+   "status": "changed",
    "sources": [
     {
      "id": "databento",
      "url": "https://databento.com/pricing",
      "http": 200,
-     "ok": true,
-     "missing": []
+     "ok": false,
+     "missing": [
+      "small teams. … $199 per month"
+     ]
     }
    ],
    "last_verified": "2026-11-29",
