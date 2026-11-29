@@ -1,0 +1,40 @@
+{
+  "as_of": "2026-11-28",
+  "capabilities": {
+    "eq_rt":       {"w": 10, "desc": "US equities real-time consolidated L1 (all exchanges / NBBO)"},
+    "eq_tick":     {"w": 6,  "desc": "US equities unthrottled tick stream (not 250ms snapshots)"},
+    "eq_l2":       {"w": 4,  "desc": "US equities depth of book (e.g. Nasdaq TotalView)"},
+    "opt_rt":      {"w": 8,  "desc": "US options real-time OPRA L1"},
+    "opt_tick":    {"w": 4,  "desc": "Every OPRA NBBO quote, unthrottled"},
+    "fut_rt":      {"w": 8,  "desc": "CME-group futures real-time L1"},
+    "fut_l2":      {"w": 4,  "desc": "CME-group futures depth of book"},
+    "crypto_l2":   {"w": 5,  "desc": "Crypto real-time trades + L2 book"},
+    "fx_rt":       {"w": 2,  "desc": "Spot FX real-time"},
+    "eq_hist":     {"w": 8,  "desc": "Deep intraday equity history (trades/quotes, 5y+) for backtests"},
+    "opt_hist":    {"w": 4,  "desc": "Options intraday history for backtests"},
+    "fut_hist":    {"w": 4,  "desc": "Futures intraday history for backtests"},
+    "kalshi":      {"w": 2,  "desc": "Kalshi event-contract order book"}
+  },
+  "plans": [
+    {"id": "alpaca_atp",      "name": "Alpaca Algo Trader Plus",               "cost": "99",       "caps": ["eq_rt","eq_tick","opt_rt","eq_hist"], "note": "SIP + OPRA, unlimited stock WS symbols, 1,000 option quotes, history since 2016; Alpaca account"},
+    {"id": "alpaca_free",     "name": "Alpaca Basic (IEX)",                    "cost": "0",        "caps": [], "note": "IEX single venue, 30 symbols; fallback only"},
+    {"id": "tradier",         "name": "Tradier brokerage API (Lite)",          "cost": "50/12",    "caps": ["eq_rt","eq_tick","opt_rt"], "note": "free data; cost = $50/yr inactivity fee worst case; L1 only, 1 session"},
+    {"id": "ibkr_base",       "name": "IBKR Snapshot & Futures Value Bundle",  "cost": "10",       "caps": ["fut_rt"], "note": "waived at >=$30 commissions/mo; CME-group top of book 250ms; $500 equity"},
+    {"id": "ibkr_stream",     "name": "IBKR Equity & Options Streaming Add-On","cost": "9/2",      "caps": ["eq_rt","opt_rt"], "requires": "ibkr_base", "note": "250ms / 100ms aggregated"},
+    {"id": "ibkr_futplus",    "name": "IBKR US Futures Value Bundle PLUS",     "cost": "5",        "caps": ["fut_l2"], "requires": "ibkr_base", "note": "unsampled depth, all 4 CME exchanges, 3 depth requests"},
+    {"id": "ibkr_totalview",  "name": "IBKR NASDAQ TotalView",                 "cost": "33/2",     "caps": ["eq_l2"], "requires": "ibkr_stream", "note": "unsampled, 3 depth requests"},
+    {"id": "ibkr_cme_l1",     "name": "IBKR CME/CBOT/NYMEX/COMEX L1 a la carte","cost": "4*155/100","caps": ["fut_rt"], "note": "waived >$20 commissions; alternative to base bundle"},
+    {"id": "ibkr_fx",         "name": "IBKR forex",                            "cost": "0",        "caps": ["fx_rt"], "note": "free, 5ms"},
+    {"id": "theta_opt_std",   "name": "ThetaData Options Standard (annual)",   "cost": "64",       "caps": ["opt_rt","opt_tick","opt_hist"], "note": "every OPRA NBBO, history from 2016; $80 monthly"},
+    {"id": "theta_opt_value", "name": "ThetaData Options Value (annual)",      "cost": "32",       "caps": ["opt_hist"], "note": "1-min REST snapshots, history from 2020; $40 monthly"},
+    {"id": "massive_fx",      "name": "Massive Currencies Starter",            "cost": "49",       "caps": ["fx_rt","crypto_l2"], "note": "real-time FX + crypto"},
+    {"id": "massive_stk_dev", "name": "Massive Stocks Developer",              "cost": "79",       "caps": ["eq_hist"], "note": "15-min delayed live; trades 10y"},
+    {"id": "massive_fut_dev", "name": "Massive Futures Developer",             "cost": "79",       "caps": ["fut_hist"], "note": "10-min delayed live; trades 5y"},
+    {"id": "databento_credit","name": "Databento historical ($125 one-time credit)", "cost": "0",  "caps": ["fut_hist","eq_hist","opt_hist"], "note": "one-time credit, expires 6 months; pay-per-GB after"},
+    {"id": "crypto_free",     "name": "Coinbase + Kraken public WebSockets",   "cost": "0",        "caps": ["crypto_l2"], "note": "L2/L3 free; Coinbase level2_batch 50ms, full level2 with auth"},
+    {"id": "kalshi_ws",       "name": "Kalshi WebSocket",                      "cost": "0",        "caps": ["kalshi"], "note": "auth required, no fee published"},
+    {"id": "amp_rithmic",     "name": "AMP Rithmic R|API+ + CME L2 bundle",    "cost": "125+45",   "caps": ["fut_rt","fut_l2"], "note": "true tick futures; over budget alone"},
+    {"id": "databento_cme",   "name": "Databento Standard CME",                "cost": "199",      "caps": ["fut_rt","fut_l2","fut_hist"], "note": "MBO live; over budget"},
+    {"id": "massive_stk_adv", "name": "Massive Stocks Advanced",               "cost": "199",      "caps": ["eq_rt","eq_tick","eq_hist"], "note": "over budget"}
+  ]
+}
