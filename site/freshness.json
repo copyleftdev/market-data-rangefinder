@@ -1,0 +1,363 @@
+{
+ "crawled_at": "2026-11-29T07:32:48.700Z",
+ "walker": "keyword",
+ "jev": {
+  "calls": 0,
+  "input_tokens": 0,
+  "model": null,
+  "errors": 0,
+  "usd": 0
+ },
+ "plans": {
+  "tradier": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "tradier-faq",
+     "url": "https://docs.tradier.com/brokerage-api/overview/faq",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    },
+    {
+     "id": "tradier-pricing",
+     "url": "https://tradier.com/individuals/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "alpaca_atp": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "alpaca-data",
+     "url": "https://docs.alpaca.markets/docs/about-market-data-api",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "ibkr_base": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "ibkr-md",
+     "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "ibkr_stream": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "ibkr-md",
+     "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "ibkr_futplus": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "ibkr-md",
+     "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "ibkr_totalview": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "ibkr-md",
+     "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "ibkr_cme_l1": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "ibkr-md",
+     "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "theta_opt_value": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "theta",
+     "url": "https://www.thetadata.net/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "theta_opt_std": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "theta",
+     "url": "https://www.thetadata.net/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "theta_stk_std": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "theta",
+     "url": "https://www.thetadata.net/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "finnhub_basic": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "finnhub",
+     "url": "https://finnhub.io/pricing-stock-api-market-data",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "massive_stk_dev": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "massive-stocks",
+     "url": "https://massive.com/pricing?product=stocks",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "massive_stk_adv": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "massive-stocks",
+     "url": "https://massive.com/pricing?product=stocks",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "massive_opt_adv": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "massive-options",
+     "url": "https://massive.com/pricing?product=options",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "massive_fut_dev": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "massive-futures",
+     "url": "https://massive.com/pricing?product=futures",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "massive_fut_adv": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "massive-futures",
+     "url": "https://massive.com/pricing?product=futures",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "massive_fx": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "massive-currencies",
+     "url": "https://massive.com/pricing?product=currencies",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "databento_credit": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "databento",
+     "url": "https://databento.com/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "databento_cme": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "databento",
+     "url": "https://databento.com/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "databento_opra": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "databento",
+     "url": "https://databento.com/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "databento_eq": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "databento",
+     "url": "https://databento.com/pricing",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "amp_rithmic": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "amp-rapi",
+     "url": "https://www.ampfutures.com/platforms/r-api-plus/",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    },
+    {
+     "id": "amp-data",
+     "url": "https://www.ampfutures.com/trading-info/exchange-data-fees",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "crypto_free": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "coinbase",
+     "url": "https://docs.cdp.coinbase.com/exchange/websocket-feed/channels",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "kalshi_ws": {
+   "status": "ok",
+   "sources": [
+    {
+     "id": "kalshi",
+     "url": "https://docs.kalshi.com/websockets/websocket-connection",
+     "http": 200,
+     "ok": true,
+     "missing": []
+    }
+   ],
+   "last_verified": "2026-11-29",
+   "checked": "2026-11-29"
+  }
+ }
+}

@@ -1,2 +1,4 @@
 .playwright-mcp/
 __pycache__/
+node_modules/
+drift.md

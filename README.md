@@ -13,7 +13,7 @@ the source page before you subscribe. Nothing here is financial advice.
 
 - `plans.json` holds each plan's price expression (like `50/12` or `199*8/10`), what it covers
   (14 capabilities across stocks, options, futures, crypto, FX and Kalshi), and its freshness grade.
-- `tools/build_data.py` evaluates every price exactly with [bento-calc](https://github.com/copyleftdev/bento-calc)
+- `tools/build_data.py` evaluates every price exactly with bento-calc (an exact-arithmetic calculator)
   and stores it as an integer number of 1/300-dollar units in `site/data.json`. The browser
   only adds whole numbers.
 - `site/solver.js` runs branch and bound over every plan combination. It maximizes covered weight,
@@ -32,6 +32,24 @@ python3 tools/build_site.py   # docs/index.html
 
 `.bento-store` holds bento-calc's hash-chained provenance log for the price computations:
 `echo '{"op":"verify"}' | bento-calc --store .bento-store log`.
+
+## Freshness crawler (CD)
+
+`.github/workflows/freshness.yml` runs daily and on demand:
+
+1. `tools/crawl/crawl.mjs` renders each page in `tools/crawl/watch.json` with headless Chrome
+   (visible text, hidden tabs, and tab clicks where needed). It checks that the exact price
+   appears next to its plan name, e.g. `NASDAQ TotalView-OpenView (L1, L2)` … `USD 16.50`.
+2. Each plan is stamped `ok`, `changed`, `moved` or `unreachable` in `site/freshness.json`.
+   The page shows "price seen Nov 29" or a warning beside every price.
+3. On a miss, a link walker searches the vendor site for where the page went. The result only goes
+   into a `freshness` review issue. **The crawler never edits a price.**
+4. The page rebuilds, gets committed, and Pages redeploys.
+
+The walker defaults to keyword matching. Jev (TypeSafe `systemone`) was tested against it under
+pre-registered gates and did not beat it (4 vs 4 of 15; `research/RESULTS-walker.md`). To try Jev
+anyway, set the repo variable `CRAWL_WALKER=jev`. The key lives in the `TYPESAFE_API_KEY` Actions
+secret and is never written to the repo.
 
 ## Findings (everything selected, annual billing, Databento credit on)
 

@@ -1,0 +1,508 @@
+{
+ "date": "2026-11-29",
+ "jev": {
+  "calls": 25,
+  "input_tokens": 42519,
+  "model": "jev-1.14.0",
+  "errors": 0,
+  "usd": 0.0017857980000000001
+ },
+ "rows": [
+  {
+   "id": "tradier-faq",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://docs.tradier.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://tradier.com/pricing",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://docs.tradier.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://tradier.com/pricing",
+      "passed": 0
+     },
+     {
+      "url": "https://tradier.com/pricing#fee-schedule",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "tradier-pricing",
+   "target_ok": true,
+   "keyword": {
+    "hit": true,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://tradier.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://tradier.com/pricing",
+      "passed": 1
+     }
+    ]
+   },
+   "jev": {
+    "hit": true,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://tradier.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://tradier.com/pricing",
+      "passed": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "alpaca-data",
+   "target_ok": true,
+   "keyword": {
+    "hit": true,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://docs.alpaca.markets/us/",
+      "passed": 0
+     },
+     {
+      "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+      "passed": 1
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://docs.alpaca.markets/us/",
+      "passed": 0
+     },
+     {
+      "url": "https://alpaca.markets/",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "ibkr-md",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://www.interactivebrokers.com/en/home.php",
+      "passed": 0
+     },
+     {
+      "url": "https://www.interactivebrokers.com/en/pricing/research-news-services.php?menu=B",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://www.interactivebrokers.com/en/home.php",
+      "passed": 0
+     },
+     {
+      "url": "https://www.interactivebrokers.com/en/pricing/research-news-services.php?menu=B",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "theta",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://www.thetadata.net/",
+      "passed": 0
+     },
+     {
+      "url": "https://thetadata.net/pricing?utm_source=website&utm_medium=banner&utm_campaign=bf2026",
+      "passed": 2
+     },
+     {
+      "url": "https://thetadata.net/pricing",
+      "passed": 2
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://www.thetadata.net/",
+      "passed": 0
+     },
+     {
+      "url": "https://www.thetadata.net/pricing",
+      "passed": 2
+     },
+     {
+      "url": "https://thetadata.net/pricing?utm_source=website&utm_medium=banner&utm_campaign=bf2026",
+      "passed": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "finnhub",
+   "target_ok": true,
+   "keyword": {
+    "hit": true,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://finnhub.io/",
+      "passed": 0
+     },
+     {
+      "url": "https://finnhub.io/pricing-stock-api-market-data",
+      "passed": 1
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://finnhub.io/",
+      "passed": 0
+     },
+     {
+      "url": "https://finnhub.io/pricing",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "massive-stocks",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": true,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/compare",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/pricing",
+      "passed": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "massive-options",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/compare",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/pricing",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "massive-futures",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/compare",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/pricing",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "massive-currencies",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://massive.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/compare",
+      "passed": 0
+     },
+     {
+      "url": "https://massive.com/pricing",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "databento",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://databento.com/",
+      "passed": 1
+     },
+     {
+      "url": "https://databento.com/pcaps",
+      "passed": 0
+     },
+     {
+      "url": "https://databento.com/docs/faqs",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": true,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://databento.com/",
+      "passed": 1
+     },
+     {
+      "url": "https://databento.com/pricing",
+      "passed": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "amp-rapi",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://www.ampfutures.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://www.ampfutures.com/why-amp/commission-quote-match",
+      "passed": 0
+     },
+     {
+      "url": "https://www.ampfutures.com/trading-info/account-fees",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://www.ampfutures.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://www.ampfutures.com/trading-info/account-fees",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "amp-data",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://www.ampfutures.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://www.ampfutures.com/why-amp/commission-quote-match",
+      "passed": 0
+     },
+     {
+      "url": "https://www.ampfutures.com/trading-info/account-fees",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": true,
+    "hops": 1,
+    "trail": [
+     {
+      "url": "https://www.ampfutures.com/",
+      "passed": 0
+     },
+     {
+      "url": "https://www.ampfutures.com/trading-info/exchange-data-fees",
+      "passed": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "coinbase",
+   "target_ok": true,
+   "keyword": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://docs.cdp.coinbase.com/",
+      "passed": 0
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://docs.cdp.coinbase.com/",
+      "passed": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "kalshi",
+   "target_ok": true,
+   "keyword": {
+    "hit": true,
+    "hops": 2,
+    "trail": [
+     {
+      "url": "https://docs.kalshi.com/welcome",
+      "passed": 0
+     },
+     {
+      "url": "https://docs.kalshi.com/api-reference/exchange/get-exchange-status",
+      "passed": 0
+     },
+     {
+      "url": "https://docs.kalshi.com/fix/market-data",
+      "passed": 1
+     }
+    ]
+   },
+   "jev": {
+    "hit": false,
+    "hops": 0,
+    "trail": [
+     {
+      "url": "https://docs.kalshi.com/welcome",
+      "passed": 0
+     }
+    ]
+   }
+  }
+ ]
+}

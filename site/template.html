@@ -145,6 +145,10 @@ h1 { font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03
 .missing .none { color: var(--ok); font-weight: 500; font-size: 15px; }
 .accounts { font-size: 14.5px; color: var(--ink-2); }
 .accounts b { color: var(--ink); font-weight: 500; }
+.fresh-tag { display: block; margin-top: 6px; font: 400 11px/1.3 var(--mono); color: var(--ink-3); white-space: nowrap; }
+.fresh-tag.ok::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); margin-right: 5px; vertical-align: 1px; }
+.fresh-tag.bad { color: var(--warn); }
+.fresh-tag.bad::before { content: "! "; font-weight: 600; }
 .empty { padding: 22px 0; color: var(--ink-3); border-bottom: 1px solid var(--hair); }
 
 /* sections */
@@ -260,7 +264,7 @@ h1 { font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03
       <p class="eyebrow">Real-time market data · 25 plans · 14 capabilities</p>
       <h1>The freshest market data your budget buys.</h1>
       <p class="lede">Set what you can spend each month and what you trade. The finder searches every combination of surveyed plans and returns the one that covers the most, cheapest first. Prices are exact fractions, and the solver is checked against an independent one.</p>
-      <p class="notice"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2Z"/><path d="M10 8v4M10 14.5v.01"/></svg><span><strong>Prices read <span data-asof></span>.</strong> Vendors change them. Check the source page before you subscribe. Nothing here is a recommendation to trade.</span></p>
+      <p class="notice"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2Z"/><path d="M10 8v4M10 14.5v.01"/></svg><span><strong>Prices read <span data-asof></span>.</strong> <span id="crawl-line">Vendors change them.</span> Check the source page before you subscribe. Nothing here is a recommendation to trade.</span></p>
     </div>
   </section>
 
@@ -361,6 +365,7 @@ h1 { font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -0.03
           <div><dt>Mismatches</dt><dd>0</dd></div>
           <div><dt>Full curve, 401 budgets</dt><dd>≈ 30 ms</dd></div>
           <div><dt>Price unit</dt><dd>$1/300</dd></div>
+          <div><dt>Freshness crawl</dt><dd id="crawl-dd">daily</dd></div>
         </dl>
       </div>
       <div style="display:grid;gap:28px">
@@ -377,6 +382,7 @@ python3 tools/build_site.py</pre>
         <ul class="notes">
           <li class="risk"><b>CME non-display fee.</b> CME's June 2026 fee list has $457 a month for automated (non-display) use. No retail broker page says it applies to one person's API algo. Ask your broker before running futures automatically.</li>
           <li><b>Snapshots are not ticks.</b> IBKR streams stocks and futures as 250ms snapshots and options at 100ms. Its order-book depth is unsampled.</li>
+          <li><b>The crawler checks, it never edits.</b> Every day a GitHub Action renders each pricing page and looks for the exact price next to its plan name. A miss opens a review issue; prices change only when a person edits the data and the solver check passes again.</li>
           <li><b>Weights are a judgement.</b> Consolidated stock quotes count 10, every-tick streams 4 to 6, FX and Kalshi 2. Turn needs off to set your own.</li>
           <li><b>Derived figures.</b> Massive's annual prices are 20% off monthly, computed from the page's stated discount. Tradier's cost is its $50 inactivity fee, worst case.</li>
           <li><b>Not verified.</b> Schwab and Tastytrade data costs (behind a login), and the SIP source of Finnhub's plans.</li>
@@ -396,6 +402,7 @@ python3 tools/build_site.py</pre>
 <script>/*SOLVER*/</script>
 <script>
 const DATA = /*DATA*/;
+const FRESH = /*FRESH*/;
 (function () {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -407,6 +414,18 @@ const DATA = /*DATA*/;
   const state = { budget: 100, on: Object.fromEntries(CAP_IDS.map((c) => [c, true])), sc: { annual: true, credit: true, waive: false, promo: false } };
 
   document.querySelectorAll("[data-asof]").forEach((e) => { e.textContent = DATA.as_of; });
+  const day = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  function freshTag(id) {
+    const f = FRESH && FRESH.plans[id];
+    if (!f) return `<span class="fresh-tag">not crawled</span>`;
+    if (f.status === "ok") return `<span class="fresh-tag ok">price seen ${day(f.last_verified)}</span>`;
+    const why = { changed: "price changed?", moved: "page moved", unreachable: "page down" }[f.status] || f.status;
+    return `<span class="fresh-tag bad">${why}, ${day(f.checked)}</span>`;
+  }
+  if (FRESH) {
+    const all = Object.values(FRESH.plans), ok = all.filter((p) => p.status === "ok").length;
+    $("#crawl-line").textContent = `A crawler re-reads the vendor pages daily: ${ok} of ${all.length} watched plans matched on ${day(FRESH.crawled_at.slice(0, 10))}.`;
+  }
 
   // needs chips
   const needs = $("#needs");
@@ -478,7 +497,7 @@ const DATA = /*DATA*/;
         const fresh = !seen.has(c); seen.add(c);
         return `<span class="cap${fresh ? " new" : ""}">${CAPS[c].group} · ${CAPS[c].label}</span>`;
       }).join("");
-      return `<tr><td><div><span class="vendor">${plan.vendor}</span> <span class="plan">${plan.name}</span></div><div class="note">${plan.note}</div><div class="caps">${caps || '<span class="cap">needed by an add-on</span>'}</div></td><td class="fresh"><span class="grade ${plan.grade}">${GRADE[plan.grade]}</span></td><td class="cost">${fmt(cost)}</td></tr>`;
+      return `<tr><td><div><span class="vendor">${plan.vendor}</span> <span class="plan">${plan.name}</span></div><div class="note">${plan.note}</div><div class="caps">${caps || '<span class="cap">needed by an add-on</span>'}</div></td><td class="fresh"><span class="grade ${plan.grade}">${GRADE[plan.grade]}</span></td><td class="cost">${fmt(cost)}${freshTag(plan.id)}</td></tr>`;
     });
     $("#r-stack").innerHTML = rows.join("") || `<tr><td colspan="3" class="empty">Nothing selected. Pick at least one need on the left.</td></tr>`;
     const miss = r.missing.map((c) => `<li>${CAPS[c].group} · ${CAPS[c].label}</li>`).join("");
@@ -566,7 +585,7 @@ const DATA = /*DATA*/;
       h += `<tr class="${inStack.has(p.id) ? "in" : ""}"><td class="v">${p.vendor}</td><td class="p">${p.name}</td>`;
       lastG = null;
       for (const c of CAP_IDS) { h += `<td class="c${p.caps.includes(c) ? "" : " o"}${CAPS[c].group !== lastG ? " g-start" : ""}"><i></i></td>`; lastG = CAPS[c].group; }
-      h += `<td><span class="grade ${p.grade}">${GRADE[p.grade]}</span></td><td class="cost">${fmt(cost)}</td></tr>`;
+      h += `<td><span class="grade ${p.grade}">${GRADE[p.grade]}</span></td><td class="cost">${fmt(cost)}${freshTag(p.id)}</td></tr>`;
     }
     $("#matrix").innerHTML = h + "</tbody>";
   }
