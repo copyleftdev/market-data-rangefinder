@@ -1,5 +1,5 @@
 {
- "crawled_at": "2026-12-08T13:23:25.609Z",
+ "crawled_at": "2026-12-09T13:27:21.533Z",
  "walker": "keyword",
  "jev": {
   "calls": 0,
@@ -27,8 +27,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "alpaca_atp": {
    "status": "ok",
@@ -41,8 +41,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "ibkr_base": {
    "status": "ok",
@@ -55,8 +55,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "ibkr_stream": {
    "status": "ok",
@@ -69,8 +69,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "ibkr_futplus": {
    "status": "ok",
@@ -83,8 +83,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "ibkr_totalview": {
    "status": "ok",
@@ -97,8 +97,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "ibkr_cme_l1": {
    "status": "ok",
@@ -111,8 +111,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "theta_opt_value": {
    "status": "ok",
@@ -125,8 +125,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "theta_opt_std": {
    "status": "ok",
@@ -139,8 +139,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "theta_stk_std": {
    "status": "ok",
@@ -153,8 +153,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "finnhub_basic": {
    "status": "ok",
@@ -167,8 +167,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "massive_stk_dev": {
    "status": "ok",
@@ -181,8 +181,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "massive_stk_adv": {
    "status": "ok",
@@ -195,8 +195,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "massive_opt_adv": {
    "status": "ok",
@@ -209,8 +209,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "massive_fut_dev": {
    "status": "ok",
@@ -223,8 +223,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "massive_fut_adv": {
    "status": "ok",
@@ -237,8 +237,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "massive_fx": {
    "status": "ok",
@@ -251,8 +251,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "databento_credit": {
    "status": "ok",
@@ -265,8 +265,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "databento_cme": {
    "status": "changed",
@@ -282,7 +282,7 @@
     }
    ],
    "last_verified": "2026-12-07",
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "databento_opra": {
    "status": "changed",
@@ -298,7 +298,7 @@
     }
    ],
    "last_verified": "2026-12-07",
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "databento_eq": {
    "status": "changed",
@@ -314,7 +314,7 @@
     }
    ],
    "last_verified": "2026-12-07",
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   "amp_rithmic": {
    "status": "ok",
@@ -334,8 +334,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "crypto_free": {
    "status": "ok",
@@ -348,8 +348,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   },
   "kalshi_ws": {
    "status": "ok",
@@ -362,8 +362,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-08",
-   "checked": "2026-12-08"
+   "last_verified": "2026-12-09",
+   "checked": "2026-12-09"
   }
  }
 }
