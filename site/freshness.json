@@ -1,5 +1,5 @@
 {
- "crawled_at": "2026-12-12T13:23:59.183Z",
+ "crawled_at": "2026-12-13T13:24:08.042Z",
  "walker": "keyword",
  "jev": {
   "calls": 0,
@@ -27,8 +27,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "alpaca_atp": {
    "status": "ok",
@@ -41,78 +41,88 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "ibkr_base": {
-   "status": "ok",
+   "status": "unreachable",
    "sources": [
     {
      "id": "ibkr-md",
      "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
-     "http": 200,
-     "ok": true,
-     "missing": []
+     "http": 403,
+     "ok": false,
+     "missing": [
+      "US Securities Snapshot and Futures Value Bundle … USD 10.00"
+     ]
     }
    ],
    "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "checked": "2026-12-13"
   },
   "ibkr_stream": {
-   "status": "ok",
+   "status": "unreachable",
    "sources": [
     {
      "id": "ibkr-md",
      "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
-     "http": 200,
-     "ok": true,
-     "missing": []
+     "http": 403,
+     "ok": false,
+     "missing": [
+      "US Equity and Options Add-On Streaming Bundle … USD 4.50"
+     ]
     }
    ],
    "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "checked": "2026-12-13"
   },
   "ibkr_futplus": {
-   "status": "ok",
+   "status": "unreachable",
    "sources": [
     {
      "id": "ibkr-md",
      "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
-     "http": 200,
-     "ok": true,
-     "missing": []
+     "http": 403,
+     "ok": false,
+     "missing": [
+      "US Futures Value Bundle PLUS … USD 5.00"
+     ]
     }
    ],
    "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "checked": "2026-12-13"
   },
   "ibkr_totalview": {
-   "status": "ok",
+   "status": "unreachable",
    "sources": [
     {
      "id": "ibkr-md",
      "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
-     "http": 200,
-     "ok": true,
-     "missing": []
+     "http": 403,
+     "ok": false,
+     "missing": [
+      "NASDAQ TotalView-OpenView (L1, L2) … USD 16.50"
+     ]
     }
    ],
    "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "checked": "2026-12-13"
   },
   "ibkr_cme_l1": {
-   "status": "ok",
+   "status": "unreachable",
    "sources": [
     {
      "id": "ibkr-md",
      "url": "https://www.interactivebrokers.com/en/pricing/market-data-pricing.php",
-     "http": 200,
-     "ok": true,
-     "missing": []
+     "http": 403,
+     "ok": false,
+     "missing": [
+      "CME Real-Time (L1) … USD 1.55"
+     ]
     }
    ],
    "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "checked": "2026-12-13"
   },
   "theta_opt_value": {
    "status": "ok",
@@ -125,8 +135,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "theta_opt_std": {
    "status": "ok",
@@ -139,8 +149,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "theta_stk_std": {
    "status": "ok",
@@ -153,8 +163,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "finnhub_basic": {
    "status": "ok",
@@ -167,8 +177,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "massive_stk_dev": {
    "status": "ok",
@@ -181,8 +191,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "massive_stk_adv": {
    "status": "ok",
@@ -195,8 +205,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "massive_opt_adv": {
    "status": "ok",
@@ -209,8 +219,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "massive_fut_dev": {
    "status": "ok",
@@ -223,8 +233,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "massive_fut_adv": {
    "status": "ok",
@@ -237,8 +247,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "massive_fx": {
    "status": "ok",
@@ -251,8 +261,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "databento_credit": {
    "status": "ok",
@@ -265,8 +275,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "databento_cme": {
    "status": "ok",
@@ -279,8 +289,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "databento_opra": {
    "status": "ok",
@@ -293,8 +303,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "databento_eq": {
    "status": "ok",
@@ -307,8 +317,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "amp_rithmic": {
    "status": "ok",
@@ -328,8 +338,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "crypto_free": {
    "status": "ok",
@@ -342,8 +352,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   },
   "kalshi_ws": {
    "status": "ok",
@@ -356,8 +366,8 @@
      "missing": []
     }
    ],
-   "last_verified": "2026-12-12",
-   "checked": "2026-12-12"
+   "last_verified": "2026-12-13",
+   "checked": "2026-12-13"
   }
  }
 }
